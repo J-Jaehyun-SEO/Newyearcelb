@@ -1,8 +1,9 @@
 const headers={'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex'}
 export default {async fetch(req,env){
  const {pathname:path,hostname}=new URL(req.url)
- const client=String(env.ADSENSE_CLIENT||'').trim().replace(/^pub-/,'ca-pub-')
- const verifiedConfig=hostname===env.ADSENSE_HOST && /^ca-pub-[0-9]{16}$/.test(client)
+ const defaultClient='ca-pub-4567795018693666'
+ const client=String(env.ADSENSE_CLIENT||defaultClient).trim().replace(/^pub-/,'ca-pub-')
+ const verifiedConfig=(!env.ADSENSE_HOST || hostname===env.ADSENSE_HOST) && /^ca-pub-[0-9]{16}$/.test(client)
  if(path==='/ads.txt'){
   if(!verifiedConfig)return new Response(null,{status:404})
   return new Response('google.com, '+client.slice(3)+', DIRECT, f08c47fec0942fa0\n',
@@ -26,8 +27,8 @@ export default {async fetch(req,env){
  }
  if(path!=='/'&&!/^\/[a-f0-9]{16}$/.test(path))return new Response(null,{status:404})
  let page=html
- if(path==='/' && verifiedConfig){
-  page=page.replace('<title>', '<meta name="google-adsense-account" content="'+client+'"><title>')
+ if(path==='/'){
+  page=page.replace('<title>', '<meta name="google-adsense-account" content="'+(verifiedConfig?client:defaultClient)+'"><title>')
  }
  const origin=new URL(req.url).origin
  let card=null
