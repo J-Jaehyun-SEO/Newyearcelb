@@ -245,7 +245,7 @@ function translate(){
  $('#heritageLabel').textContent=historical[0];$('#heritage').replaceChildren()
  for(let i=0;i<6;i++){let b=document.createElement('button');b.className='city';b.type='button';b.textContent=i<3?t[i+3]:historical[i-2];b.style.backgroundImage='linear-gradient(transparent 34%,#03061cda),url(/'+i+'.webp)';b.onclick=()=>choose(i);$(i<3?'#cities':'#heritage').append(b)}
  $('label span').textContent=t[6];sender.placeholder=t[7];$('label:last-of-type span').textContent=t[8];if(!custom)msg.value=t[9]
- $('#copy span').textContent=$('#retry').textContent=t[10];$('#share').textContent=t[11];$('#intro p').textContent=t[13];if(gift&&sender.value) $('h2').textContent=({ko:sender.value+' 님이 보낸 작은 선물',ja:sender.value+'さんからの贈り物',zh:'来自 '+sender.value+' 的礼物',tw:'來自 '+sender.value+' 的禮物',en:'A gift from '+sender.value,fr:'Un cadeau de '+sender.value,es:'Un regalo de '+sender.value,de:'Ein Geschenk von '+sender.value})[lang.value];$('#again').textContent=t[14]
+ $('#copy span').textContent=$('#retry').textContent=t[10];$('#share').textContent=t[11];$('#intro p').textContent=t[13];if(gift&&sender.value) $('h2').textContent=({ko:sender.value+' 님에게서 도착한 새해 카드',ja:sender.value+'さんからの贈り物',zh:'来自 '+sender.value+' 的礼物',tw:'來自 '+sender.value+' 的禮物',en:'A gift from '+sender.value,fr:'Un cadeau de '+sender.value,es:'Un regalo de '+sender.value,de:'Ein Geschenk von '+sender.value})[lang.value];$('#again').textContent=t[14]
  $('#band').hidden=$('#kakao').hidden=lang.value!=='ko';$('#share').hidden=lang.value==='ko'
  $('#noticeName').textContent=({ko:'공유 링크 미리보기에 이름이 표시됩니다.',en:'Your name appears in link previews.',zh:'链接预览会显示你的名字。',tw:'連結預覽會顯示你的名字。',ja:'リンクのプレビューにお名前が表示されます。',fr:'Votre nom apparaît dans l’aperçu du lien.',es:'Tu nombre aparecerá en la vista previa.',de:'Der Name erscheint in der Linkvorschau.'})[lang.value]
  choose(city);preview();labels();interactiveLabels()
@@ -264,9 +264,9 @@ panel.onsubmit=async e=>{
  panel.querySelectorAll('button').forEach(b=>b.disabled=true)
  try{
  if(cache!==data){let res=await fetch('/card',{method:'POST',headers:{'Content-Type':'application/json'},body:data});if(!res.ok)throw Error();let {id}=await res.json();if(!/^[a-f0-9]{16}$/.test(id))throw Error();link=location.origin+'/'+id;cache=data}
- const giftTitle=lang.value==='ko'?sender.value.trim()+' 님이 보낸 작은 카드 선물':'Starwish · '+sender.value.trim()
+ const giftTitle=lang.value==='ko'?sender.value.trim()+' 님에게서 도착한 새해 카드':'Starwish · '+sender.value.trim()
  if(mode==='band'){let dest='https://band.us/plugin/share?body='+encodeURIComponent(giftTitle+'\n'+link)+'&route='+encodeURIComponent(location.host);if(win)win.location.replace(dest);else location.assign(dest);return}
- if(mode==="kakao"&&window.Kakao?.isInitialized()){Kakao.Share.sendDefault({objectType:"feed",content:{title:giftTitle,description:"당신을 위한 새해 인사가 기다리고 있어요. 카드를 열어 보세요!",imageUrl:location.origin+"/star-gift.jpg?v=2027-2",link:{webUrl:link,mobileWebUrl:link}}});return}
+ if(mode==="kakao"&&window.Kakao?.isInitialized()){Kakao.Share.sendDefault({objectType:"feed",content:{title:giftTitle,description:"2027년, 평안과 행복을 기원하는 마음을 담았습니다.",imageUrl:location.origin+"/star-gift-v3.jpg",link:{webUrl:link,mobileWebUrl:link}}});return}
  if(mode!=="copy"&&navigator.share){try{await navigator.share({title:giftTitle,url:link});return}catch(err){if(err.name==='AbortError')return}}
  await copy(link,mode==='kakao')
  }catch{win?.close();notice(t[15])}finally{panel.querySelectorAll('button').forEach(b=>b.disabled=false)}

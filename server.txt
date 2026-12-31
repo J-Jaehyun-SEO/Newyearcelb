@@ -14,7 +14,7 @@ export default {async fetch(req,env){
   return new Response('google.com, '+client.slice(3)+', DIRECT, f08c47fec0942fa0\n',
     {headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'public,max-age=300'}})
  }
- if(['/star-gift.jpg','/light.mp3','/0.webp','/1.webp','/2.webp','/3.webp','/4.webp','/5.webp'].includes(path))return env.ASSETS.fetch(req)
+ if(['/star-gift.jpg','/star-gift-v3.jpg','/light.mp3','/0.webp','/1.webp','/2.webp','/3.webp','/4.webp','/5.webp'].includes(path))return env.ASSETS.fetch(req)
  if(!env.DB && path!=='/')return new Response(null,{status:503})
  if(path==='/card' && req.method==='POST'){
  if(req.headers.get('content-type')!=='application/json'||Number(req.headers.get('content-length'))>4096)return new Response(null,{status:400})
@@ -47,7 +47,7 @@ export default {async fetch(req,env){
  }
  const n=(card?.n||'').replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g,'').trim()
  const titles={
- ko:[n+' 님이 보낸 작은 카드 선물','당신을 위한 새해 인사가 기다리고 있어요. 카드를 열어 보세요!'],
+ ko:[n+' 님에게서 도착한 새해 카드','2027년, 평안과 행복을 기원하는 마음을 담았습니다.'],
  en:['A little card from '+n,'A New Year surprise is waiting for you. Open your card!'],
  zh:[n+' 送你一张新年贺卡','一份惊喜在等你，打开贺卡吧！'],
  tw:[n+' 送你一張新年賀卡','一份驚喜在等你，打開賀卡吧！'],
@@ -57,8 +57,8 @@ export default {async fetch(req,env){
  de:['Ein Neujahrsgruß von '+n,'Eine Überraschung wartet auf dich. Öffne die Karte!']}
  const [title,desc]=n?titles[card.l]:['Starwish · 새해 카드','소중한 사람에게 별빛을 담은 새해 카드를 보내 보세요.']
  const escape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll("'",'&#39;')
- const url=origin+path,image=origin+'/star-gift.jpg?v=2027-2'
- const og={type:'website',site_name:'Starwish',title,description:desc,url,image,'image:secure_url':image,'image:type':'image/jpeg','image:width':'960','image:height':'504','image:alt':'Starwish · ✨'}
+ const url=origin+path,image=origin+'/star-gift-v3.jpg'
+ const og={type:'website',site_name:'Starwish',title,description:desc,url,image,'image:secure_url':image,'image:type':'image/jpeg','image:width':'960','image:height':'504','image:alt':'Starwish · New Year invitation'}
  const meta={description:desc,'twitter:card':'summary_large_image','twitter:title':title,'twitter:description':desc,'twitter:image':image}
  const tags=Object.entries(og).map(([k,v])=>'<meta property="og:'+k+'" content="'+escape(v)+'">').join('')+
  Object.entries(meta).map(([k,v])=>'<meta name="'+k+'" content="'+escape(v)+'">').join('')
