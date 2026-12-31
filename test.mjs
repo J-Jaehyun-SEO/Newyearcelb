@@ -3,10 +3,12 @@ import assert from 'node:assert/strict'
 import app from './dist/_worker.js'
 let db=new DatabaseSync(':memory:')
 let DB={prepare(sql){let s=db.prepare(sql),v=[];return {bind(...a){v=a;return this},run(){return s.run(...v)},first(){return s.get(...v)}}}}
-const env={DB,ADSENSE_CLIENT:"ca-pub-0000000000000000",ADSENSE_HOST:'example.test'}
+const env={DB}
 const get=(path,opts)=>app.fetch(new Request("https://example.test"+path,opts),env)
-assert.match(await (await get('/')).text(),/google-adsense-account/)
-assert.match(await (await get('/ads.txt')).text(),/pub-0000000000000000, DIRECT/)
+const home=await (await get('/')).text()
+assert.equal((home.match(/name="google-adsense-account"/g)||[]).length,1)
+assert.match(home,/content="ca-pub-4957872096173643"/)
+assert.equal((await (await get('/ads.txt')).text()).trim(),'google.com, pub-4957872096173643, DIRECT, f08c47fec0942fa0')
 let data={n:"테스트",m:"행복한 새해",c:1,l:"ko"}
 let {id}=await (await get('/card',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})).json()
 assert.match(id,/^[0-9a-f]{16}$/)
