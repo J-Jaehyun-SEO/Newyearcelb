@@ -1,6 +1,9 @@
 import fs from 'node:fs'
+import {Script} from 'node:vm'
 fs.mkdirSync('dist',{recursive:true})
 const html=fs.readFileSync('index.html','utf8')
+// Prevent malformed inline JavaScript from reaching production.
+for(const [i,match] of [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].entries()) new Script(match[1],{filename:'index.html inline script '+(i+1)})
 const server=fs.readFileSync('server.txt','utf8')
 for(const file of ["light.mp3","star-gift.jpg"])fs.copyFileSync(""+file,"dist/"+file)
 for(const i of [0,1,2,3,4,5])fs.copyFileSync('./'+i+'.webp','dist/'+i+'.webp')
