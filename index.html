@@ -118,21 +118,50 @@ strong svg{width:26px;height:26px}
 #open{margin:12px auto}
 #launch b svg,#replay b svg{height:22px;width:22px}
 #closingChoice{display:flex;align-items:center;gap:8px;margin:0 0 16px;font-size:13px;color:#dbe4fa}#closingChoice>span{margin-right:auto}#closingChoice button{padding:6px 13px;border-radius:8px;justify-content:center;border:1px solid #ffffff26;background:#101b39;min-height:34px;color:#dbe4fa}#closingChoice button[aria-pressed="true"]{background:#ffdb9020;border-color:var(--gold);color:var(--gold);font-weight:600}#closingChoice button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* Interactive card gifts */
+#clockHud{position:absolute;top:82px;left:32%;transform:translateX(-50%);text-align:center;color:#ffe7ac;z-index:2;pointer-events:none;white-space:nowrap;text-shadow:0 2px 9px #000;background:#07112b82;border:1px solid #ffdd9933;border-radius:14px;padding:6px 13px;font-size:11px;letter-spacing:.035em}
+#clockHud strong{display:block;font:600 17px/1.35 var(--face);font-variant-numeric:tabular-nums;letter-spacing:.05em;margin-top:1px}
+.gift #clockHud{left:50%}
+#giftActions{position:absolute;z-index:4;bottom:max(13px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(94%,640px);display:flex;align-items:stretch;gap:7px;padding:7px;background:#080f26b8;border:1px solid #ffdf8f38;border-radius:18px;backdrop-filter:blur(12px);box-shadow:0 10px 25px #0005}
+#giftActions button{position:static;transform:none;flex:1;min-width:0;width:auto;height:auto;min-height:43px;padding:8px 9px;border-radius:12px;white-space:normal;line-height:1.22;text-wrap:balance;font-size:13px}
+#giftActions button:not(.primary),#saveEditor{background:#ffffff0d;border:1px solid #ffffff35;color:#fae9c7}
+#giftActions #again{color:#191727}#giftActions #back{border-color:#ffffff35}#giftActions b{font-size:17px;font-weight:500}
+#replay{bottom:clamp(82px,15%,130px)}#saveEditor{margin-top:10px;min-height:42px;width:100%;border-radius:11px;font-size:13px;font-weight:500}
+#treasures{position:absolute;z-index:2;inset:0;pointer-events:none}#treasures button{position:absolute;pointer-events:auto;display:grid;place-items:center;width:44px;height:44px;color:#ffe9aa;border-radius:50%;background:radial-gradient(circle,#ffdb7845,transparent 68%);font-size:19px;text-shadow:0 0 10px #ffd66f;opacity:.7;transition:.25s;transform:translate(-50%,-50%)}
+#treasures button:hover,#treasures button:focus-visible{opacity:1;background:radial-gradient(circle,#ffe7a060,transparent 70%);transform:translate(-50%,-50%) scale(1.15)}#treasures button[data-found=true]{opacity:1;color:#fff7cf;background:radial-gradient(circle,#ffdb786b,transparent 69%);text-shadow:0 0 9px #ffc15a}
+#treasures button:nth-child(1){left:14%;top:23%}#treasures button:nth-child(2){left:86%;top:34%}#treasures button:nth-child(3){left:14%;top:70%}
+#treasureStatus{position:absolute;z-index:3;top:143px;left:50%;transform:translateX(-50%);font-size:12px;color:#ffe9b4;text-align:center;max-width:80%;text-shadow:0 2px 7px black;pointer-events:none;background:#07122b72;padding:5px 10px;border-radius:18px}
+#wishFlight{position:absolute;z-index:5;left:50%;top:23%;width:min(82%,420px);text-align:center;pointer-events:none;color:#fff3c5;text-shadow:0 0 13px #ffb24c,0 2px 8px #000;animation:wishAscend 4s cubic-bezier(.24,.65,.38,1) both}
+#wishFlight b{display:block;font-size:47px;color:#ffde8e;font-weight:400;filter:drop-shadow(0 0 14px #ffc05a)}#wishFlight span{display:inline-block;font-weight:600;font-size:clamp(16px,3.8vw,24px);line-height:1.5;padding:6px 13px;border-radius:12px;background:#06112da0;overflow-wrap:anywhere}
+@keyframes wishAscend{0%{transform:translate(-50%,52vh) scale(.65);opacity:0}15%{opacity:1}58%,86%{transform:translate(-50%,0) scale(1);opacity:1}100%{transform:translate(-50%,-6vh) scale(.92);opacity:0}}
+#treasures button:focus-visible,#giftActions button:focus-visible,#saveEditor:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#wishDialog{max-width:420px;padding:24px}#wishDialog h2{font-size:20px;color:#ffe8ad;margin:0 0 12px}#wishDialog p{font-size:13px;color:#c5cce0;line-height:1.55}#wishDialog input{margin-bottom:14px}#wishDialog .row button{flex:1}#wishCancel{height:45px;border:1px solid #ffffff35;border-radius:12px;padding:0 15px}#wishDialog .primary{height:45px}
+.srOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:950px){#clockHud{top:60px;left:50%;font-size:10px;padding:4px 11px}#clockHud strong{font-size:14px}#treasureStatus{top:108px;font-size:11px}#treasures button:nth-child(1){left:12%;top:26%}#treasures button:nth-child(2){left:88%;top:34%}#treasures button:nth-child(3){left:12%;top:72%}#giftActions{gap:5px;padding:6px}#giftActions button{font-size:12px;min-height:44px;padding:7px 5px;gap:4px}#giftActions b{font-size:15px}#replay{bottom:clamp(78px,14%,106px)}}
+@media(max-width:390px){#giftActions button{font-size:11px}#giftActions b{display:none}}
+@media(max-height:620px) and (min-width:951px){#clockHud{top:68px}#treasureStatus{top:122px}}
+@media(prefers-reduced-motion:reduce){#wishFlight{animation:none;transform:translate(-50%,0)}#treasures button{transition:none}}
+
+#clockHud.newYear{border-color:#ffde8e;box-shadow:0 0 24px #ffc45655}
 </style>
 </head><body>
-<main><header><strong><svg viewBox="0 0 38 38"><path d="M15 4 Q16 19 30 21 Q17 22 15 37 Q13 23 0 21 Q13 19 15 4M29 0Q30 8 38 9Q30 10 29 18Q28 10 20 9Q28 8 29 0M31 23L33 28L38 30L33 31L31 36L30 31L25 30L30 28Z"/></svg>Starwish</strong><div><button id="sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path/></svg><span></span></button><button id="pause" aria-label="Pause"></button><div class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg><span id="locale"></span><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg><select id="lang" aria-label="Language"></select></div></div></header>
+<main><header><strong><svg viewBox="0 0 38 38"><path d="M15 4 Q16 19 30 21 Q17 22 15 37 Q13 23 0 21 Q13 19 15 4M29 0Q30 8 38 9Q30 10 29 18Q28 10 20 9Q28 8 29 0M31 23L33 28L38 30L33 31L31 36L30 31L25 30L30 28Z"/></svg>Starwish</strong><div><button id="sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path/></svg><span></span></button><button id="pause" aria-label="Pause"></button><div class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg><span id="locale"></span><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg><select id="lang" aria-label="Language"></select></div></div></header>
 <section id="scene"><canvas></canvas><div id="letter"><div id="intro" hidden><h2></h2><button id="open">★</button><p></p></div><div id="inside"><div class="kicker">HAPPY NEW YEAR</div><div class="year">2027</div><div id="words"></div><div id="by"><i>From</i><span></span></div></div></div>
 <div id="sign"></div><div id="boards" aria-hidden="true"></div><div id="place"><svg viewBox="0 0 24 24"><path d="M20 10Q20 15 12 22Q4 15 4 10a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span></span></div></section>
-<audio preload="none" src="/light.mp3"></audio><div id="musicAlert" role="status" hidden></div>
-<button id="launch"><b>★</b><span></span></button><button id="back" hidden></button><button id="replay" hidden><b>★</b><span></span></button>
+<audio preload="metadata" loop src="/light.mp3"></audio><div id="musicAlert" role="status" hidden></div>
+<button id="launch"><b>★</b><span></span></button><button id="replay" hidden><b>★</b><span></span></button>
+<div id="clockHud" role="timer"><span id="clockLabel"></span><strong id="clockValue"></strong></div>
+<div id="treasures" hidden><button type="button" aria-pressed="false">✧</button><button type="button" aria-pressed="false">✧</button><button type="button" aria-pressed="false">✧</button></div><div id="treasureStatus" role="status" hidden></div><div id="wishFlight" hidden aria-hidden="true"><b>★</b><span></span></div><span id="wishStatus" class="srOnly" role="status"></span>
 <form id="panel"><h1><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><span></span></h1>
 <div class="label"></div><div id="cities"></div><div class="label" id="heritageLabel"></div><div id="heritage" role="group" aria-labelledby="heritageLabel"></div>
 <label for="sender"><span></span><small></small></label><input id="sender" maxlength="20" aria-describedby="noticeName" required autocomplete="name">
 <small id="noticeName" style="display:block;margin:-11px 0 14px"></small><div id="closingChoice" role="group" aria-label="맺음말" hidden><span>맺음말</span><button type="button" data-ending="dream" aria-pressed="true">드림</button><button type="button" data-ending="olim" aria-pressed="false">올림</button></div><label for="msg"><span></span><small></small></label><textarea id="msg" maxlength="80" required></textarea>
 <button class="primary" id="copy"><svg viewBox="0 0 24 24"><path d="m10 13 4-4m-4 6a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m2 3a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg><span></span></button>
-<div class="row"><button class="social" id="kakao"><b class="bubble">TALK</b>카카오톡</button><button class="social" id="band"><b class="band">b</b>밴드</button><button class="social" id="share"></button></div></form>
-<button id="again" hidden class="primary"></button></main>
+<div class="row"><button class="social" id="kakao"><b class="bubble">TALK</b>카카오톡</button><button class="social" id="band"><b class="band">b</b>밴드</button><button class="social" id="share"></button></div><button type="button" id="saveEditor"><b aria-hidden="true">↓</b><span></span></button></form>
+<div id="giftActions" hidden><button type="button" id="wishButton"><b aria-hidden="true">✦</b><span></span></button><button type="button" id="saveGift"><b aria-hidden="true">↓</b><span></span></button><button type="button" id="again" hidden class="primary"></button><button type="button" id="back" hidden></button></div></main>
 <dialog><button id="close" aria-label="Close">×</button><p id="status"></p><input readonly id="url"><button class="primary" id="retry"></button></dialog>
+<dialog id="wishDialog"><form id="wishForm"><h2></h2><p id="wishPrivate"></p><input id="wishInput" maxlength="50" required><div class="row"><button type="button" id="wishCancel"></button><button class="primary" type="submit" id="sendWish"></button></div></form></dialog>
 <script>
 const kakaoKey=''
 if(kakaoKey){
@@ -208,7 +237,7 @@ function billboards(i){
  box.append(brand);layer.append(box)
  })
 }
-function choose(i){billboards(i);city=i;actionLabels();if(paused&&W)paint(performance.now());scene.style.backgroundImage='linear-gradient(#00062055,transparent 66%,#00051c44),url(/'+i+'.webp)';$('#place span').textContent=locations[i];document.querySelectorAll('.city').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+function choose(i){billboards(i);city=i;actionLabels();if(paused&&W)paint(performance.now());scene.style.backgroundImage='linear-gradient(#00062055,transparent 66%,#00051c44),url(/'+i+'.webp)';$('#place span').textContent=locations[i];document.querySelectorAll('.city').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));clockUpdate();treasureLabel()}
 function translate(){
  t=strings[lang.value].split('|');document.documentElement.lang=lang.value==='tw'?'zh-Hant':lang.value==='zh'?'zh-Hans':lang.value
  $('#locale').textContent=t[0];$('h1 span').textContent=t[1];$('.label').textContent=t[2];$('#cities').replaceChildren()
@@ -219,7 +248,7 @@ function translate(){
  $('#copy span').textContent=$('#retry').textContent=t[10];$('#share').textContent=t[11];$('#intro p').textContent=t[13];if(gift&&sender.value) $('h2').textContent=({ko:sender.value+' 님이 보낸 작은 선물',ja:sender.value+'さんからの贈り物',zh:'来自 '+sender.value+' 的礼物',tw:'來自 '+sender.value+' 的禮物',en:'A gift from '+sender.value,fr:'Un cadeau de '+sender.value,es:'Un regalo de '+sender.value,de:'Ein Geschenk von '+sender.value})[lang.value];$('#again').textContent=t[14]
  $('#band').hidden=$('#kakao').hidden=lang.value!=='ko';$('#share').hidden=lang.value==='ko'
  $('#noticeName').textContent=({ko:'공유 링크 미리보기에 이름이 표시됩니다.',en:'Your name appears in link previews.',zh:'链接预览会显示你的名字。',tw:'連結預覽會顯示你的名字。',ja:'リンクのプレビューにお名前が表示されます。',fr:'Votre nom apparaît dans l’aperçu du lien.',es:'Tu nombre aparecerá en la vista previa.',de:'Der Name erscheint in der Linkvorschau.'})[lang.value]
- choose(city);preview();labels()
+ choose(city);preview();labels();interactiveLabels()
 }
 $('#closingChoice').querySelectorAll('button').forEach(b=>b.onclick=()=>{ending=b.dataset.ending;preview()});lang.onchange=translate;sender.oninput=preview;msg.oninput=()=>{custom=true;preview()}
 function notice(s,u=''){$('#status').textContent=s;url.hidden=$('#retry').hidden=!u;url.value=u;dialog.showModal();if(u)url.select()}
@@ -254,22 +283,22 @@ const sounds={
  de:['Musik an','Stumm','Stern starten','Wiederholen','Zurück','Musik nicht verfügbar']
 }
 const main=$('main'),sound=$('#sound'),launch=$('#launch'),replay=$('#replay'),back=$('#back'),music=$('audio')
-let enabled=false,show=false,elapsed=0,wall=0,origin=[.5,.4],scrollPos=0,playing=false
+let enabled=true,show=false,elapsed=0,wall=0,origin=[.5,.4],scrollPos=0,playing=false
 function labels(){
  const v=sounds[lang.value]||sounds.en
  sound.setAttribute('aria-pressed',String(enabled));sound.title=sound.ariaLabel=$('#sound span').textContent=v[+enabled]
  $('#sound path').setAttribute('d','M3 9H7L12 5V19L7 15H3Z '+(enabled?'M16 8Q20 12 16 16M19 5Q26 12 19 19':'M16 9L22 15M22 9L16 15'))
  $('#launch span').textContent=v[2];$('#open').ariaLabel=v[2];$('#replay span').textContent=v[3];back.textContent=v[4];actionLabels()
 }
-function syncSound(){
- music.pause();playing=false
- if(!enabled||paused||!show||elapsed>=24)return
- music.currentTime=elapsed;music.volume=.22
- playing=true
- music.play().catch(e=>{if(e.name==='AbortError')return;enabled=playing=false;labels()
- let msg=$('#musicAlert');msg.textContent=sounds[lang.value][5];msg.hidden=false;setTimeout(()=>msg.hidden=true,3000)})
+function syncSound(restart=false){
+ if(!enabled||paused||document.hidden){music.pause();playing=false;return}
+ music.loop=true;music.volume=show&&elapsed<24?.15:.10
+ if(restart){try{music.currentTime=0}catch{}}
+ music.play().then(()=>{playing=!music.paused}).catch(e=>{playing=false;if(e.name==='AbortError'||e.name==='NotAllowedError')return;const alert=$('#musicAlert');alert.textContent=(sounds[lang.value]||sounds.en)[5];alert.hidden=false;setTimeout(()=>alert.hidden=true,3000)})
 }
-sound.onclick=()=>{enabled=!enabled;labels();if(enabled&&!show)music.load();if(enabled&&show&&elapsed>=24){replay.click();return}syncSound()}
+sound.onclick=()=>{enabled=!enabled;labels();syncSound()}
+const unlockAudio=e=>{if(e.target?.closest?.('#sound,#pause'))return;if(enabled&&music.paused&&!paused)syncSound()}
+document.addEventListener('click',unlockAudio,true);document.addEventListener('keydown',unlockAudio,true)
 const sceneActions={
  ko:['등롱 띄우기','첫눈 맞이하기','가스등 켜기'],
  en:['Release lanterns','Let it snow','Light the lamps'],
@@ -367,17 +396,18 @@ function oldTown(t,active){
 
 function begin(e){
  if(!show&&!gift)scrollPos=scrollY
+ hideInteractions()
  const rect=e.currentTarget.getBoundingClientRect()
  origin=e.currentTarget.id==='open'?[(rect.x+rect.width/2)/W,(rect.y+rect.height/2)/H]:[.5,.74]
  show=true;elapsed=0;wall=performance.now();start=wall;paused=false
  launch.hidden=replay.hidden=$('#intro').hidden=true;$('#inside').hidden=false
  main.classList.add('gift','rising');back.hidden=gift;$('#again').hidden=true
- window.scrollTo(0,0);resize();control();syncSound()
+ window.scrollTo(0,0);resize();control();syncSound(true)
 }
 $('#open').onclick=launch.onclick=replay.onclick=begin
-back.onclick=()=>{show=false;music.pause();playing=false;main.classList.remove('gift','rising');launch.hidden=false;back.hidden=replay.hidden=true;resize();scrollTo(0,scrollPos)}
+back.onclick=()=>{show=false;hideInteractions();main.classList.remove('gift','rising');launch.hidden=false;back.hidden=replay.hidden=true;resize();scrollTo(0,scrollPos);syncSound()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&show&&!gift)back.click()})
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&show&&!paused&&elapsed<24)pause.click()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(show&&!paused&&elapsed<24)pause.click();else{music.pause();playing=false}}else syncSound()})
 const roofs=[
 [[6,323],[36,300],[65,261],[97,336],[145,371],[179,437],[240,428],[306,465],[358,463],[396,483],[436,461],[473,488],[522,471],[552,477],[577,444],[613,470],[664,454],[711,435],[745,468],[797,410],[833,441],[884,360],[948,215],[992,410]],
 [[17,431],[55,262],[96,423],[116,408],[138,466],[164,438],[190,463],[220,476],[258,499],[309,504],[355,513],[412,496],[475,501],[534,514],[599,500],[654,410],[685,501],[731,486],[803,479],[859,452],[881,421],[907,400],[932,366],[955,333],[980,450]],
@@ -448,7 +478,7 @@ async function init(){
  let p=new URLSearchParams(location.search);lang.value=Object.hasOwn(strings,p.get('lang'))?p.get('lang'):'ko';city=[1,2,3,4,5].includes(+p.get('city'))?+p.get('city'):0
  if(gift){launch.hidden=true;$('main').className='gift';$('#inside').hidden=true
  try{let d=await (await fetch('/data'+location.pathname)).json();if(!d)throw Error();lang.value=d.l;city=d.c;ending=d.l==='ko'&&d.ending==='olim'?'olim':'dream';sender.value=d.n;custom=true;msg.value=d.m;$('#intro').hidden=false;$('h2').textContent='From '+d.n}
- catch{notice(strings[lang.value].split('|')[15]);$('#again').hidden=false}}
+ catch{notice(strings[lang.value].split('|')[15]);$('#giftActions').hidden=false;$('#again').hidden=false;$('#wishButton').hidden=$('#saveGift').hidden=true}}
  translate();resize()
 }
 const canvas=$('canvas'),ctx=canvas.getContext('2d'),pause=$('#pause')
@@ -463,8 +493,8 @@ function paint(now){
  let mobile=W<=950||gift
  let bursts=mobile?[[.075,.29,.18,0],[.915,.23,.15,1],[.91,.62,.07,2]]:[[.115,.275,.117,0],[.528,.19,.089,1],[.49,.44,.055,2],[.177,.485,.045,3],[.93,.16,.08,4]]
  if(show){
- if(elapsed>=1.78){main.classList.remove('rising');$('#again').hidden=!gift}
- if(elapsed>=24){replay.hidden=false;if(playing){music.pause();playing=false}}
+ if(elapsed>=1.78){main.classList.remove('rising');revealInteractions()}
+ if(elapsed>=24){replay.hidden=false;music.volume=.10}
  if(elapsed<24){if(city>=3)oldTown(elapsed,true);else theatre(elapsed);return}
  }
  if(city>=3){oldTown(time,false);return}
@@ -484,5 +514,70 @@ function loop(n){if(n-last>(show&&elapsed<24?24:50)){
  if(show&&elapsed<24){elapsed=Math.min(24,elapsed+Math.max(0,n-wall)/1000);wall=n}
  paint(n);last=n}if(!paused)frame=requestAnimationFrame(loop)}
 function control(){pause.innerHTML='<svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="'+(paused?'M7 4L20 12L7 20Z':'M6 5H10V19H6ZM14 5H18V19H14Z')+'"/></svg>';pause.ariaLabel=paused?'Play':'Pause';cancelAnimationFrame(frame);if(!paused)frame=requestAnimationFrame(loop)}
-pause.onclick=()=>{paused=!paused;wall=performance.now();control();syncSound()};window.onresize=resize;control();init()
+
+// Every new control is translated; wishes never leave the browser.
+const interactiveText={
+ ko:['새해까지','새해가 밝았습니다!','소원 별 날리기','소원을 적어 하늘로 보내세요','소원은 서버에 저장되지 않습니다.','나의 소원','날려 보내기','취소','숨은 빛 찾기','세 가지 빛을 모두 찾았어요! 새해에도 행운이 함께하기를.','카드 이미지 저장','답장 카드 만들기','이미지를 저장할 수 없습니다. 다시 시도해 주세요.','소원이 하늘로 날아갔어요!','숨은 빛','일'],
+ en:['New Year in','Happy New Year!','Send a wish','Make a wish and send it into the sky','Your wish stays on this device.','Your wish','Send it','Cancel','Find the hidden lights','You found all three lights. May 2027 bring you luck!','Save card image','Send a reply card','Could not save the image. Please try again.','Your wish has reached the sky!','Hidden light','d'],
+ zh:['距离新年','新年快乐！','放飞心愿','写下心愿，让它飞向天空','心愿仅在当前设备显示。','我的心愿','放飞','取消','寻找隐藏的光芒','找到了三束光！愿新年好运相伴。','保存贺卡图片','制作回赠贺卡','无法保存图片，请重试。','心愿飞向天空了！','隐藏的光芒','天'],
+ tw:['距離新年','新年快樂！','放飛心願','寫下心願，讓它飛向天空','心願僅在此裝置顯示。','我的心願','放飛','取消','尋找隱藏的光芒','找到了三束光！願新年好運相伴。','儲存賀卡圖片','製作回贈賀卡','無法儲存圖片，請重試。','心願飛向天空了！','隱藏的光芒','天'],
+ ja:['新年まで','あけましておめでとうございます！','願いを空へ','願いを書いて空に届けましょう','願いはこの端末だけに表示されます。','あなたの願い','空へ送る','キャンセル','隠れた光を探す','3つの光を見つけました！幸運な一年に。','カード画像を保存','お返しのカードを作る','画像を保存できませんでした。再試行してください。','願いが空へ届きました！','隠れた光','日'],
+ fr:['Nouvel An dans','Bonne année !','Envoyer un vœu','Écrivez un vœu et envoyez-le dans le ciel','Votre vœu reste sur cet appareil.','Votre vœu','Envoyer','Annuler','Trouvez les lumières cachées','Trois lumières trouvées ! Que 2027 vous porte chance.','Enregistrer la carte','Répondre avec une carte','Impossible d’enregistrer l’image. Réessayez.','Votre vœu s’est envolé !','Lumière cachée','j'],
+ es:['Año Nuevo en','¡Feliz Año Nuevo!','Enviar un deseo','Escribe un deseo y envíalo al cielo','Tu deseo solo queda en este dispositivo.','Tu deseo','Enviar','Cancelar','Encuentra las luces ocultas','¡Encontraste las tres luces! Que 2027 te traiga suerte.','Guardar imagen','Responder con una tarjeta','No se pudo guardar la imagen. Inténtalo de nuevo.','¡Tu deseo ha llegado al cielo!','Luz oculta','d'],
+ de:['Neujahr in','Frohes neues Jahr!','Wunsch senden','Schreibe einen Wunsch und sende ihn in den Himmel','Dein Wunsch bleibt auf diesem Gerät.','Dein Wunsch','Senden','Abbrechen','Finde die versteckten Lichter','Alle drei Lichter gefunden! Viel Glück für 2027.','Kartenbild speichern','Antwortkarte erstellen','Bild konnte nicht gespeichert werden. Versuche es erneut.','Dein Wunsch ist in den Himmel geflogen!','Verstecktes Licht','T']
+}
+const extra=()=>interactiveText[lang.value]||interactiveText.en
+const treasureButtons=[...document.querySelectorAll('#treasures button')],foundLights=new Set(),wishDialog=$('#wishDialog')
+let wishTimer,clockCity=-1,lastRemaining=Infinity,clockTimer
+const cityMidnight=i=>Date.UTC(2027,0,1,-[8,9,-5][i%3])
+function clockUpdate(){
+ const x=extra(),remain=cityMidnight(city)-Date.now(),crossed=clockCity===city&&lastRemaining>0&&remain<=0
+ $('#clockLabel').textContent=(t?t[3+city%3]:['Hong Kong','Seoul','New York'][city%3])+' · '+(remain>0?x[0]:x[1]);
+ let seconds=Math.max(0,Math.ceil(remain/1000)),days=Math.floor(seconds/86400),hour=Math.floor(seconds/3600)%24,min=Math.floor(seconds/60)%60,sec=seconds%60
+ $('#clockValue').textContent=remain>0?(days?days+x[15]+' ':'')+[hour,min,sec].map(v=>String(v).padStart(2,'0')).join(':'):'2027 ✦'
+ clockCity=city;lastRemaining=remain
+ if(crossed&&!document.hidden&&!paused&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&(!gift||!$('#inside').hidden)){begin({currentTarget:gift?replay:launch});$('#clockHud').classList.add('newYear')}
+}
+function treasureLabel(){
+ const x=extra();$('#treasureStatus').textContent=foundLights.size===3?x[9]:x[8]+' · '+foundLights.size+'/3';
+ treasureButtons.forEach((b,i)=>{b.ariaLabel=x[14]+' '+(i+1);b.title=b.ariaLabel;b.textContent=foundLights.has(i)?'✦':city===3?'🏮':city===4?'❄':city===5?'✴':'✧';b.dataset.found=String(foundLights.has(i));b.setAttribute('aria-pressed',String(foundLights.has(i)))})
+}
+function interactiveLabels(){
+ const x=extra();$('#wishButton span').textContent=x[2];$('#wishDialog h2').textContent=x[3];$('#wishPrivate').textContent=x[4];$('#wishInput').placeholder=x[5];$('#wishInput').ariaLabel=x[5];$('#sendWish').textContent=x[6];$('#wishCancel').textContent=x[7];$('#saveGift span').textContent=$('#saveEditor span').textContent=x[10];$('#again').textContent=x[11];treasureLabel();clockUpdate()
+}
+function hideInteractions(){
+ $('#giftActions').hidden=$('#treasures').hidden=$('#treasureStatus').hidden=true;foundLights.clear();treasureLabel();$('#wishFlight').hidden=true;clearTimeout(wishTimer)
+}
+function revealInteractions(){
+ if(!$('#giftActions').hidden)return;
+ $('#giftActions').hidden=$('#treasures').hidden=$('#treasureStatus').hidden=false;$('#again').hidden=!gift;back.hidden=gift;$('#wishButton').hidden=$('#saveGift').hidden=false;treasureLabel()
+}
+function flyWish(message){
+ const flight=$('#wishFlight');flight.hidden=true;flight.querySelector('b').textContent=city===3?'🏮':city===4?'❄':city===5?'✴':'★';flight.querySelector('span').textContent=message;flight.hidden=false;flight.style.animation='none';void flight.offsetWidth;flight.style.animation='';clearTimeout(wishTimer);wishTimer=setTimeout(()=>{flight.hidden=true},4100)
+}
+treasureButtons.forEach((b,i)=>b.onclick=()=>{if(foundLights.has(i))return;foundLights.add(i);treasureLabel();if(foundLights.size===3)flyWish(extra()[9])})
+$('#wishButton').onclick=()=>{if(!wishDialog.open){$('#wishInput').value='';wishDialog.showModal();$('#wishInput').focus()}}
+$('#wishCancel').onclick=()=>wishDialog.close()
+$('#wishForm').onsubmit=e=>{e.preventDefault();const wish=$('#wishInput').value.trim();if(!wish)return;wishDialog.close();$('#wishInput').value='';$('#wishStatus').textContent=extra()[13];flyWish(wish)}
+function wrapCardText(g,value,max){
+ const result=[];for(const line of value.split('\n')){let piece='';for(const char of Array.from(line)){if(piece&&g.measureText(piece+char).width>max){result.push(piece.trim());piece=char.trimStart()}else piece+=char}result.push(piece.trim())}return result
+}
+async function saveCardImage(){
+ const buttons=[$('#saveGift'),$('#saveEditor')];buttons.forEach(b=>b.disabled=true)
+ try{
+  const selectedCity=city,face=getComputedStyle(document.body).fontFamily,words=$('#words').textContent,by=sender.value.trim()?[$('#by i').textContent,$('#by span').textContent].filter(Boolean).join(' '):''
+  const img=new Image();img.src='/'+selectedCity+'.webp';await img.decode();if(document.fonts)await document.fonts.ready
+  const c=document.createElement('canvas');c.width=1200;c.height=800;const g=c.getContext('2d');g.drawImage(img,0,0,c.width,c.height)
+  const shade=g.createLinearGradient(0,0,0,800);shade.addColorStop(0,'#02071992');shade.addColorStop(.5,'#06102d82');shade.addColorStop(1,'#03091a25');g.fillStyle=shade;g.fillRect(0,0,1200,800)
+  g.strokeStyle='#ffe2a188';g.lineWidth=2;g.strokeRect(23,23,1154,754);g.textAlign='center';g.textBaseline='middle';g.shadowColor='#000c';g.shadowBlur=12;g.fillStyle='#ffe2a1';g.font='600 26px Georgia, serif';g.fillText('H A P P Y  N E W  Y E A R',600,121)
+  const gold=g.createLinearGradient(0,140,0,325);gold.addColorStop(0,'#fff7d7');gold.addColorStop(.55,'#ffd47c');gold.addColorStop(1,'#f3b34d');g.fillStyle=gold;g.font='180px Georgia, serif';g.fillText('2027',600,230)
+  let size=44,lines;do{g.font='600 '+size+'px '+face;lines=wrapCardText(g,words,940);if(lines.length*size*1.32<=220||size<=24)break;size-=2}while(true)
+  g.fillStyle='#fff8e8';lines.forEach((line,i)=>g.fillText(line,600,350+i*size*1.32));let y=350+lines.length*size*1.32+14
+  if(by){g.font='27px '+face;g.fillStyle='#ffe2a1';g.fillText(by,600,y,970)}g.font='17px '+face;g.fillStyle='#fff1d9';g.fillText(locations[selectedCity]+'  ·  Starwish',600,746,1110)
+  const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'));if(!blob)throw Error('PNG');const objectUrl=URL.createObjectURL(blob),a=document.createElement('a');a.href=objectUrl;a.download='starwish-2027.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),60000)
+ }catch{notice(extra()[12])}finally{buttons.forEach(b=>b.disabled=false)}
+}
+$('#saveGift').onclick=$('#saveEditor').onclick=saveCardImage
+
+pause.onclick=()=>{paused=!paused;wall=performance.now();control();syncSound()};window.onresize=resize;control();init().then(()=>{clockTimer=setInterval(clockUpdate,1000);syncSound()})
 </script></body></html>
