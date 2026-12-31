@@ -30,3 +30,19 @@ for(const c of [0,1,2,3,4,5,6]){
  assert((await (await get('/'+id)).text()).includes('테스트 님이 보낸 작은 카드 선물'))
 }
 console.log('Six themes saved and restored, invalid theme rejected')
+
+// Public pages and ownership verification without dashboard variables.
+const bare=(path)=>app.fetch(new Request('https://example.test'+path),{DB})
+const home=await bare('/')
+assert.equal(home.status,200)
+assert.equal(home.headers.get('X-Robots-Tag'),null)
+const homeBody=await home.text()
+assert.match(homeBody,/<meta name="google-adsense-account" content="ca-pub-4567795018693666">/)
+assert.match(homeBody,/href="\/guide"/)
+assert.match(homeBody,/href="\/privacy"/)
+assert.equal((await (await bare('/ads.txt')).text()).trim(),'google.com, pub-4567795018693666, DIRECT, f08c47fec0942fa0')
+assert.match(await (await bare('/guide')).text(),/카드를 만드는 세 단계/)
+assert.match(await (await bare('/privacy')).text(),/bhoneybj@gmail\.com/)
+assert.match(await (await bare('/robots.txt')).text(),/User-agent: \*/)
+assert.equal((await bare('/'+id)).headers.get('X-Robots-Tag'),'noindex')
+console.log('Public guide, privacy, crawler access and publisher verification passed')
