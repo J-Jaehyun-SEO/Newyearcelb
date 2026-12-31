@@ -33,9 +33,11 @@ export default {async fetch(req,env){
  return new Response(row?.info||'null',{headers:{...headers,'Content-Type':'application/json'}})
  }
  if(path!=='/'&&!/^\/[a-f0-9]{16}$/.test(path))return new Response(null,{status:404})
- let page=html
+ let page=html.replace(/<meta\b[^>]*\bname=["']google-adsense-account["'][^>]*>/gi,'')
  if(path==='/'){
-  page=page.replace('<title>', '<meta name="google-adsense-account" content="'+client+'"><title>').replace('</body>',()=>docFooter+'</body>')
+  page=page.replace('<title>', '<meta name="google-adsense-account" content="'+client+'"><title>')
+  const footerTarget=page.includes('</body>')?'</body>':page.includes('</html>')?'</html>':null
+  page=footerTarget?page.replace(footerTarget,()=>docFooter+footerTarget):page+docFooter
  }
  const origin=new URL(req.url).origin
  let card=null
