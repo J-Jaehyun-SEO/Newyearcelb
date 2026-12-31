@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "newyearcelb",
+  "main": "dist/_worker.js",
+  "compatibility_date": "2026-12-17",
+  // 배포할 때마다 dist를 새로 만든다
+  "build": { "command": "node build.mjs" },
+  // dist 안의 그림과 음악만 공개한다. 저장소 전체(".")를 지정하면 소스까지 공개된다.
+  "assets": { "directory": "dist", "binding": "ASSETS" },
+  // 서버 코드의 env.DB와 연결된다
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "starwish-db",
+      "database_id": "0aa42bc7-1019-4238-834b-c439d46e54d5"
+    }
+  ],
+  // 대시보드에서 넣은 ADSENSE_* 변수를 배포 때 지우지 않는다
+  "keep_vars": true,
+  "observability": { "enabled": true }
+}
