@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google-adsense-account" content="ca-pub-4957872096173643"><title>Starwish · 2027</title> <style>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="google-adsense-account" content="ca-pub-4957872096173643"><title>Starwish · 2027</title> <style>
 *{box-sizing:border-box}body{margin:0;color:white;background:#050e28;font:16px Arial,"Malgun Gothic",sans-serif;--gold:#ffdb90}button,select,input,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:0;transition:.2s}button:hover{filter:brightness(1.13);transform:translateY(-1px)}[hidden]{display:none!important}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
 main{position:relative;min-height:max(100svh,755px);isolation:isolate}#scene{position:absolute;inset:0;z-index:-1;background:linear-gradient(#00062044,transparent 65%,#00051c44),url(/0.webp) center/100% 100%;overflow:hidden}canvas{width:100%;height:100%;position:absolute}
 header,header div,.row,button,.pill,#place{display:flex;align-items:center;gap:9px}header{justify-content:space-between;padding:27px 5vw;position:relative;z-index:3}strong{font: bold 30px Georgia,serif;letter-spacing:-1px;display:flex;align-items:center;gap:8px}strong svg{width:35px;height:35px;fill:var(--gold);stroke:none}
@@ -117,7 +117,9 @@ strong svg{width:26px;height:26px}
 #open svg{height:82px;width:82px;stroke-width:.9;fill:#ffc65330}
 #open{margin:12px auto}
 #launch b svg,#replay b svg{height:22px;width:22px}
+#closingChoice{display:flex;align-items:center;gap:8px;margin:0 0 16px;font-size:13px;color:#dbe4fa}#closingChoice>span{margin-right:auto}#closingChoice button{padding:6px 13px;border-radius:8px;justify-content:center;border:1px solid #ffffff26;background:#101b39;min-height:34px;color:#dbe4fa}#closingChoice button[aria-pressed="true"]{background:#ffdb9020;border-color:var(--gold);color:var(--gold);font-weight:600}#closingChoice button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 </style>
+</head><body>
 <main><header><strong><svg viewBox="0 0 38 38"><path d="M15 4 Q16 19 30 21 Q17 22 15 37 Q13 23 0 21 Q13 19 15 4M29 0Q30 8 38 9Q30 10 29 18Q28 10 20 9Q28 8 29 0M31 23L33 28L38 30L33 31L31 36L30 31L25 30L30 28Z"/></svg>Starwish</strong><div><button id="sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path/></svg><span></span></button><button id="pause" aria-label="Pause"></button><div class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg><span id="locale"></span><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg><select id="lang" aria-label="Language"></select></div></div></header>
 <section id="scene"><canvas></canvas><div id="letter"><div id="intro" hidden><h2></h2><button id="open">★</button><p></p></div><div id="inside"><div class="kicker">HAPPY NEW YEAR</div><div class="year">2027</div><div id="words"></div><div id="by"><i>From</i><span></span></div></div></div>
 <div id="sign"></div><div id="boards" aria-hidden="true"></div><div id="place"><svg viewBox="0 0 24 24"><path d="M20 10Q20 15 12 22Q4 15 4 10a8 8 0 1 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span></span></div></section>
@@ -126,7 +128,7 @@ strong svg{width:26px;height:26px}
 <form id="panel"><h1><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><span></span></h1>
 <div class="label"></div><div id="cities"></div><div class="label" id="heritageLabel"></div><div id="heritage" role="group" aria-labelledby="heritageLabel"></div>
 <label for="sender"><span></span><small></small></label><input id="sender" maxlength="20" aria-describedby="noticeName" required autocomplete="name">
-<small id="noticeName" style="display:block;margin:-11px 0 14px"></small><label for="msg"><span></span><small></small></label><textarea id="msg" maxlength="80" required></textarea>
+<small id="noticeName" style="display:block;margin:-11px 0 14px"></small><div id="closingChoice" role="group" aria-label="맺음말" hidden><span>맺음말</span><button type="button" data-ending="dream" aria-pressed="true">드림</button><button type="button" data-ending="olim" aria-pressed="false">올림</button></div><label for="msg"><span></span><small></small></label><textarea id="msg" maxlength="80" required></textarea>
 <button class="primary" id="copy"><svg viewBox="0 0 24 24"><path d="m10 13 4-4m-4 6a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2m2 3a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg><span></span></button>
 <div class="row"><button class="social" id="kakao"><b class="bubble">TALK</b>카카오톡</button><button class="social" id="band"><b class="band">b</b>밴드</button><button class="social" id="share"></button></div></form>
 <button id="again" hidden class="primary"></button></main>
@@ -149,13 +151,14 @@ ja:'日本語|年賀状を作る|都市を選択|香港|ソウル|ニューヨ�
 fr:'Français|Carte de vœux|Ville|Hong Kong|Séoul|New York|De la part de|Votre nom|Message|Bonne et heureuse année !|Copier le lien court|Partager|Lien copié|Touchez l’étoile pour ouvrir|Créer ma carte|Erreur de lecture ou d’enregistrement. Réessayez.|Votre nom',
 es:'Español|Tarjeta de Año Nuevo|Ciudad|Hong Kong|Seúl|Nueva York|De|Tu nombre|Mensaje|¡Feliz Año Nuevo!|Copiar enlace corto|Compartir|Enlace copiado|Toca la estrella para abrir|Crear mi tarjeta|Error al cargar o guardar. Inténtalo de nuevo.|Tu nombre',
 de:'Deutsch|Neujahrskarte|Stadt auswählen|Hongkong|Seoul|New York|Von|Dein Name|Nachricht|Frohes neues Jahr!|Kurzlink kopieren|Teilen|Link kopiert|Zum Öffnen Stern antippen|Eigene Karte erstellen|Fehler beim Laden oder Speichern. Bitte erneut versuchen.|Dein Name'}
-let t,city=0,gift=location.pathname.length>1,custom=false,cache='',link=''
+let t,city=0,gift=location.pathname.length>1,custom=false,cache='',link='',ending='dream'
 for(let k in strings)lang.add(new Option(strings[k].split('|')[0],k))
 function preview(){
+ const choices=$('#closingChoice');choices.hidden=lang.value!=='ko';choices.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ending===ending)))
  let w=$("#words");$("#letter").classList.toggle("long",msg.value.length>32||sender.value.length>14);w.style.whiteSpace="pre-line";w.textContent=msg.value.trim()||t[9];w.style.fontSize='';w.style.lineHeight=''
  $('#by span').textContent=sender.value.trim()||t[16]
  $('#by i').textContent=({ko:'',ja:'',zh:'来自',tw:'來自',en:'From',fr:'De',es:'De',de:'Von'})[lang.value]||''
- if(sender.value.trim()&&lang.value==='ko')$('#by span').textContent+=' 드림'
+ if(sender.value.trim()&&lang.value==='ko')$('#by span').textContent+=ending==='olim'?' 올림':' 드림'
  if(sender.value.trim()&&lang.value==='ja')$('#by span').textContent+=' より'
  $('label:first-of-type small').textContent=sender.value.length+' / 20';$('label:last-of-type small').textContent=msg.value.length+' / 80'
  let size=parseFloat(getComputedStyle(w).fontSize)
@@ -218,7 +221,7 @@ function translate(){
  $('#noticeName').textContent=({ko:'공유 링크 미리보기에 이름이 표시됩니다.',en:'Your name appears in link previews.',zh:'链接预览会显示你的名字。',tw:'連結預覽會顯示你的名字。',ja:'リンクのプレビューにお名前が表示されます。',fr:'Votre nom apparaît dans l’aperçu du lien.',es:'Tu nombre aparecerá en la vista previa.',de:'Der Name erscheint in der Linkvorschau.'})[lang.value]
  choose(city);preview();labels()
 }
-lang.onchange=translate;sender.oninput=preview;msg.oninput=()=>{custom=true;preview()}
+$('#closingChoice').querySelectorAll('button').forEach(b=>b.onclick=()=>{ending=b.dataset.ending;preview()});lang.onchange=translate;sender.oninput=preview;msg.oninput=()=>{custom=true;preview()}
 function notice(s,u=''){$('#status').textContent=s;url.hidden=$('#retry').hidden=!u;url.value=u;dialog.showModal();if(u)url.select()}
 $('#close').onclick=()=>dialog.close()
 async function copy(u,k=false){let ok=false;try{await navigator.clipboard.writeText(u);ok=true}catch{try{let x=document.createElement('textarea');(dialog.open?dialog:document.body).append(x);x.value=u;x.select();ok=document.execCommand('copy');x.remove()}catch{}}
@@ -226,7 +229,7 @@ notice((ok?t[12]:t[10])+(k?' 카카오톡 대화창에 링크를 붙여넣어 �
 $('#retry').onclick=()=>copy(url.value)
 panel.onsubmit=async e=>{
  e.preventDefault();for(let x of [sender,msg])if(!x.value.trim()){x.value='';x.reportValidity();return}
- let mode=e.submitter?.id||'copy',data=JSON.stringify({n:sender.value.trim(),m:msg.value.trim(),l:lang.value,c:city})
+ let mode=e.submitter?.id||'copy',data=JSON.stringify({n:sender.value.trim(),m:msg.value.trim(),l:lang.value,c:city,...(lang.value==='ko'?{ending}:{})})
  let win=mode==='band'?window.open('about:blank','_blank'):null
  if(win)win.opener=null
  panel.querySelectorAll('button').forEach(b=>b.disabled=true)
@@ -234,7 +237,7 @@ panel.onsubmit=async e=>{
  if(cache!==data){let res=await fetch('/card',{method:'POST',headers:{'Content-Type':'application/json'},body:data});if(!res.ok)throw Error();let {id}=await res.json();if(!/^[a-f0-9]{16}$/.test(id))throw Error();link=location.origin+'/'+id;cache=data}
  const giftTitle=lang.value==='ko'?sender.value.trim()+' 님이 보낸 작은 카드 선물':'Starwish · '+sender.value.trim()
  if(mode==='band'){let dest='https://band.us/plugin/share?body='+encodeURIComponent(giftTitle+'\n'+link)+'&route='+encodeURIComponent(location.host);if(win)win.location.replace(dest);else location.assign(dest);return}
- if(mode==="kakao"&&window.Kakao?.isInitialized()){Kakao.Share.sendDefault({objectType:"feed",content:{title:giftTitle,description:"당신을 위한 새해 인사가 기다리고 있어요. 카드를 열어 보세요!",imageUrl:location.origin+"/star-gift.jpg",link:{webUrl:link,mobileWebUrl:link}}});return}
+ if(mode==="kakao"&&window.Kakao?.isInitialized()){Kakao.Share.sendDefault({objectType:"feed",content:{title:giftTitle,description:"당신을 위한 새해 인사가 기다리고 있어요. 카드를 열어 보세요!",imageUrl:location.origin+"/star-gift.jpg?v=2027-2",link:{webUrl:link,mobileWebUrl:link}}});return}
  if(mode!=="copy"&&navigator.share){try{await navigator.share({title:giftTitle,url:link});return}catch(err){if(err.name==='AbortError')return}}
  await copy(link,mode==='kakao')
  }catch{win?.close();notice(t[15])}finally{panel.querySelectorAll('button').forEach(b=>b.disabled=false)}
@@ -444,7 +447,7 @@ function theatre(t){
 async function init(){
  let p=new URLSearchParams(location.search);lang.value=Object.hasOwn(strings,p.get('lang'))?p.get('lang'):'ko';city=[1,2,3,4,5].includes(+p.get('city'))?+p.get('city'):0
  if(gift){launch.hidden=true;$('main').className='gift';$('#inside').hidden=true
- try{let d=await (await fetch('/data'+location.pathname)).json();if(!d)throw Error();lang.value=d.l;city=d.c;sender.value=d.n;custom=true;msg.value=d.m;$('#intro').hidden=false;$('h2').textContent='From '+d.n}
+ try{let d=await (await fetch('/data'+location.pathname)).json();if(!d)throw Error();lang.value=d.l;city=d.c;ending=d.l==='ko'&&d.ending==='olim'?'olim':'dream';sender.value=d.n;custom=true;msg.value=d.m;$('#intro').hidden=false;$('h2').textContent='From '+d.n}
  catch{notice(strings[lang.value].split('|')[15]);$('#again').hidden=false}}
  translate();resize()
 }
@@ -482,4 +485,4 @@ function loop(n){if(n-last>(show&&elapsed<24?24:50)){
  paint(n);last=n}if(!paused)frame=requestAnimationFrame(loop)}
 function control(){pause.innerHTML='<svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="'+(paused?'M7 4L20 12L7 20Z':'M6 5H10V19H6ZM14 5H18V19H14Z')+'"/></svg>';pause.ariaLabel=paused?'Play':'Pause';cancelAnimationFrame(frame);if(!paused)frame=requestAnimationFrame(loop)}
 pause.onclick=()=>{paused=!paused;wall=performance.now();control();syncSound()};window.onresize=resize;control();init()
-</script></html>
+</script></body></html>
